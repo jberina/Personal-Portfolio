@@ -29,7 +29,10 @@ function MaskedWordReveal({
   let cursor = startIndex;
 
   return (
-    <span aria-hidden="true" className="inline-flex flex-wrap gap-x-[0.26em]">
+    <span
+      aria-hidden="true"
+      className="inline-flex flex-wrap gap-x-[0.26em] gap-y-[0.08em]"
+    >
       {words.map((word, wordIdx) => {
         const chars = Array.from(word);
         const wordStart = cursor;
@@ -45,10 +48,10 @@ function MaskedWordReveal({
               return (
                 <span
                   key={`${char}-${globalIdx}`}
-                  className="inline-block overflow-hidden pb-[0.1em] -mb-[0.1em]"
+                  className="inline-block overflow-hidden -mx-[0.03em] -mb-[0.18em] -mt-[0.08em] px-[0.03em] pb-[0.18em] pt-[0.08em]"
                 >
                   <span
-                    className="inline-block will-change-transform"
+                    className="inline-block -mx-[0.02em] px-[0.02em] will-change-transform"
                     style={
                       reducedMotion
                         ? undefined

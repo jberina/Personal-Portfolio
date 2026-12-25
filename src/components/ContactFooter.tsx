@@ -299,7 +299,7 @@ export function ContactFooter() {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative border-t border-[#2E2E2E] bg-[#0B0B0B] text-[#F5F5F5]"
+      className="relative scroll-mt-[76px] border-t border-[#2E2E2E] bg-[#0B0B0B] text-[#F5F5F5]"
     >
       <div className="mx-auto w-full max-w-[var(--container,1400px)] px-[var(--gutter,clamp(1.25rem,4vw,3.5rem))] pt-24 pb-12 sm:pt-32">
         {/* Oversized Display Headline */}
@@ -386,12 +386,12 @@ export function ContactFooter() {
                   {PROFILE.channels.map((channel) => (
                     <div
                       key={channel.label}
-                      className="flex items-center justify-between gap-4 py-4"
+                      className="flex items-center justify-between gap-3 py-4"
                     >
-                      <dt className="font-mono text-xs uppercase tracking-[0.14em] text-[#787878]">
+                      <dt className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-[#787878]">
                         {channel.label}
                       </dt>
-                      <dd className="text-right text-sm text-[#F5F5F5]">
+                      <dd className="min-w-0 text-right text-[0.82rem] text-[#F5F5F5] sm:text-sm">
                         {channel.href ? (
                           <a
                             href={channel.href}
@@ -407,13 +407,13 @@ export function ContactFooter() {
                             }
                             onMouseEnter={playHoverTick}
                             onClick={playClickPop}
-                            className="group inline-flex items-center gap-1.5 text-[#F5F5F5] transition-colors hover:text-[#FFFFFF]"
+                            className="group inline-flex max-w-full items-center gap-1.5 text-[#F5F5F5] transition-colors hover:text-[#FFFFFF]"
                           >
-                            <span className="border-b border-transparent transition-colors group-hover:border-[#FFFFFF]">
+                            <span className="truncate border-b border-transparent transition-colors group-hover:border-[#FFFFFF]">
                               {channel.value}
                             </span>
                             <ArrowUpRight
-                              className="h-3.5 w-3.5 text-[#787878] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFFFFF]"
+                              className="h-3.5 w-3.5 shrink-0 text-[#787878] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#FFFFFF]"
                               aria-hidden="true"
                             />
                           </a>
@@ -600,7 +600,7 @@ export function ContactFooter() {
                     aria-describedby={
                       errors.subject ? "contact-subject-error" : undefined
                     }
-                    placeholder="OJT opportunity, project inquiry, or hello"
+                    placeholder="OJT, project inquiry, or hello"
                     className={`mt-2 w-full border bg-[#0B0B0B] px-3.5 py-3 text-sm text-[#FFFFFF] placeholder:text-[#787878] transition-colors focus:outline-none ${
                       errors.subject
                         ? "border-[#FFFFFF]"

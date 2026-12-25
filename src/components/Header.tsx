@@ -151,26 +151,26 @@ export function Header() {
                 : "border-transparent bg-transparent text-[#F5F5F5]"
         }`}
       >
-        <div className="mx-auto flex h-full w-full max-w-[1400px] items-center justify-between px-[clamp(1.25rem,4vw,3.5rem)]">
+        <div className="mx-auto flex h-full w-full max-w-[1400px] items-center justify-between gap-2 px-[clamp(1.25rem,4vw,3.5rem)]">
           <a
             ref={monogramMagnetic.outerRef}
             href="#top"
             onMouseEnter={playHoverTick}
             onClick={(event) => handleNavClick(event, "#top")}
             aria-label={`${PROFILE.name} — Back to top`}
-            className={`inline-flex items-center justify-center py-2 pr-3 font-script text-[1.95rem] font-normal leading-none tracking-normal transition-colors duration-300 ${
+            className={`-ml-2 inline-flex shrink-0 items-center justify-center px-2 py-1.5 font-script text-[1.95rem] font-normal leading-[1.2] tracking-normal transition-colors duration-300 ${
               lightMode ? "text-[#080808]" : "text-white"
             }`}
           >
             <span
               ref={monogramMagnetic.innerRef}
-              className="inline-block will-change-transform"
+              className="inline-block px-1.5 py-0.5 will-change-transform"
             >
               {PROFILE.monogram}
             </span>
           </a>
 
-          <div className="flex items-center gap-3 min-[820px]:gap-7">
+          <div className="flex shrink-0 items-center gap-2 min-[400px]:gap-3 min-[820px]:gap-7">
             <nav
               aria-label="Primary"
               className="hidden items-center gap-7 min-[820px]:flex"
@@ -207,7 +207,7 @@ export function Header() {
               aria-pressed={enabled}
               onMouseEnter={playHoverTick}
               onClick={toggle}
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] transition-colors duration-200 ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1.5 font-mono text-[0.64rem] uppercase tracking-[0.08em] transition-colors duration-200 min-[400px]:gap-2 min-[400px]:px-3 min-[400px]:text-[0.68rem] min-[400px]:tracking-[0.12em] ${
                 lightMode
                   ? enabled
                     ? "border-[#080808] bg-[#080808] text-white"
@@ -219,7 +219,7 @@ export function Header() {
             >
               <span
                 aria-hidden="true"
-                className={`h-1.5 w-1.5 rounded-full transition-colors duration-200 ${
+                className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors duration-200 ${
                   lightMode
                     ? enabled
                       ? "bg-white"
@@ -242,7 +242,7 @@ export function Header() {
               }
               onMouseEnter={playHoverTick}
               onClick={handleToggleMenu}
-              className={`inline-flex items-center justify-center rounded-full border px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] transition-colors duration-200 min-[820px]:hidden ${
+              className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border px-2.5 py-1.5 font-mono text-[0.64rem] uppercase tracking-[0.08em] transition-colors duration-200 min-[400px]:px-3.5 min-[400px]:text-[0.68rem] min-[400px]:tracking-[0.12em] min-[820px]:hidden ${
                 lightMode
                   ? "border-[#141414]/35 text-[#080808] hover:border-[#080808]"
                   : "border-[#2E2E2E] text-[#F5F5F5] hover:border-white"

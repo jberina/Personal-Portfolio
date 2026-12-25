@@ -275,12 +275,20 @@ export function GazePortrait() {
         </div>
       </div>
 
-      <figcaption className="mt-3 flex items-center justify-center gap-2 text-center font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[#787878]">
-        <span
-          aria-hidden="true"
-          className="inline-block h-1.5 w-1.5 rounded-full bg-white/80"
-        />
-        <span>Open for OJT · {PROFILE.coordinates}</span>
+      <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-mono text-[0.62rem] uppercase tracking-[0.08em] text-[#787878] sm:text-[0.68rem] sm:tracking-[0.14em]">
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+          <span
+            aria-hidden="true"
+            className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-white/80"
+          />
+          <span>Open for OJT</span>
+        </span>
+        <span aria-hidden="true" className="text-[#4A4A4A]">
+          ·
+        </span>
+        <span className="whitespace-nowrap tabular-nums">
+          {PROFILE.coordinates}
+        </span>
       </figcaption>
     </figure>
   );

@@ -169,19 +169,19 @@ export function CaseStudyModal({
           <div
             ref={scrollBodyRef}
             data-lenis-prevent
-            className="h-full w-full overflow-y-auto overscroll-contain"
+            className="h-full w-full overflow-x-hidden overflow-y-auto overscroll-contain"
           >
             {/* Sticky top bar */}
             <div className="sticky top-0 z-20 border-b border-[#1F1F1F] bg-[#050505]/92 backdrop-blur-md">
-              <div className="mx-auto flex h-[72px] w-full max-w-[var(--container,1400px)] items-center justify-between px-[var(--gutter,clamp(1.25rem,4vw,3.5rem))]">
-                <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-[#A6A6A6]">
-                  <span className="tabular-nums text-[#FFFFFF]">
+              <div className="mx-auto flex h-[72px] w-full max-w-[var(--container,1400px)] items-center justify-between gap-3 px-[var(--gutter,clamp(1.25rem,4vw,3.5rem))]">
+                <div className="flex min-w-0 flex-1 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A6A6A6] sm:gap-3 sm:text-xs sm:tracking-[0.14em]">
+                  <span className="shrink-0 tabular-nums text-[#FFFFFF]">
                     {project.index} / {String(total).padStart(2, "0")}
                   </span>
-                  <span aria-hidden="true" className="text-[#4A4A4A]">
+                  <span aria-hidden="true" className="shrink-0 text-[#4A4A4A]">
                     ·
                   </span>
-                  <span className="truncate">{project.category}</span>
+                  <span className="min-w-0 truncate">{project.category}</span>
                 </div>
 
                 <button
@@ -192,7 +192,7 @@ export function CaseStudyModal({
                     onClose();
                   }}
                   onMouseEnter={playHoverTick}
-                  className="inline-flex items-center gap-2 border border-[#2E2E2E] bg-[#0B0B0B] px-3.5 py-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
+                  className="inline-flex shrink-0 items-center gap-2 border border-[#2E2E2E] bg-[#0B0B0B] px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F5F5F5] transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505] sm:px-3.5"
                 >
                   <span>Close</span>
                   <span className="hidden text-[#787878] sm:inline">[ESC]</span>
@@ -205,18 +205,18 @@ export function CaseStudyModal({
             <div className="mx-auto w-full max-w-[var(--container,1400px)] px-[var(--gutter,clamp(1.25rem,4vw,3.5rem))] py-12 sm:py-16">
               {/* Heading + Summary */}
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-                <div>
+                <div className="min-w-0">
                   <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-[#787878]">
                     Case Study · {project.index}
                   </p>
                   <h2
                     id="case-study-title"
-                    className="font-display text-[clamp(2.25rem,6vw,4.75rem)] font-medium leading-[0.96] tracking-[-0.035em] text-[#FFFFFF]"
+                    className="break-words font-display text-[clamp(2.25rem,6vw,4.75rem)] font-medium leading-[0.96] tracking-[-0.035em] text-[#FFFFFF]"
                   >
                     {project.title}
                   </h2>
                 </div>
-                <p className="text-base leading-relaxed text-[#A6A6A6] sm:text-lg">
+                <p className="min-w-0 text-base leading-relaxed text-[#A6A6A6] sm:text-lg">
                   {project.summary}
                 </p>
               </div>
@@ -237,7 +237,7 @@ export function CaseStudyModal({
 
               {/* 3-Column Metadata Strip */}
               <dl className="mt-8 grid grid-cols-1 border border-[#1F1F1F] bg-[#0B0B0B] sm:grid-cols-3">
-                <div className="border-b border-[#1F1F1F] p-5 sm:border-b-0 sm:border-r">
+                <div className="min-w-0 border-b border-[#1F1F1F] p-5 sm:border-b-0 sm:border-r">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#787878]">
                     Role
                   </dt>
@@ -245,7 +245,7 @@ export function CaseStudyModal({
                     {project.role}
                   </dd>
                 </div>
-                <div className="border-b border-[#1F1F1F] p-5 sm:border-b-0 sm:border-r">
+                <div className="min-w-0 border-b border-[#1F1F1F] p-5 sm:border-b-0 sm:border-r">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#787878]">
                     Category
                   </dt>
@@ -253,7 +253,7 @@ export function CaseStudyModal({
                     {project.category}
                   </dd>
                 </div>
-                <div className="p-5">
+                <div className="min-w-0 p-5">
                   <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#787878]">
                     Year
                   </dt>
@@ -265,7 +265,7 @@ export function CaseStudyModal({
 
               {/* Problem, Highlights, Stack & External Links */}
               <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1.25fr_0.75fr]">
-                <div className="space-y-10">
+                <div className="min-w-0 space-y-10">
                   <section aria-labelledby="case-problem-heading">
                     <h3
                       id="case-problem-heading"
@@ -301,7 +301,7 @@ export function CaseStudyModal({
                   </section>
                 </div>
 
-                <aside className="space-y-8">
+                <aside className="min-w-0 space-y-8">
                   <div className="border border-[#1F1F1F] bg-[#0B0B0B] p-6">
                     <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-[#787878]">
                       Stack &amp; Architecture

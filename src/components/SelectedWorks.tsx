@@ -181,7 +181,7 @@ export function SelectedWorks() {
     <section
       id="works"
       aria-labelledby="selected-works-heading"
-      className="relative border-t border-[#1F1F1F] bg-[#050505] text-[#F5F5F5]"
+      className="relative scroll-mt-[76px] border-t border-[#1F1F1F] bg-[#050505] text-[#F5F5F5]"
     >
       <div
         ref={outerRef}
@@ -316,12 +316,14 @@ export function SelectedWorks() {
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/25 via-transparent to-[#050505]/20" />
 
                     {/* Corner Badges */}
-                    <span className="absolute left-3.5 top-3.5 border border-[#2E2E2E] bg-[#050505]/85 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F5F5] backdrop-blur-sm">
-                      {project.category}
-                    </span>
-                    <span className="absolute right-3.5 top-3.5 border border-[#2E2E2E] bg-[#050505]/85 px-2.5 py-1 font-mono text-[11px] tabular-nums tracking-[0.12em] text-[#A6A6A6] backdrop-blur-sm">
-                      {project.year}
-                    </span>
+                    <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2 sm:inset-x-3.5 sm:top-3.5">
+                      <span className="min-w-0 truncate border border-[#2E2E2E] bg-[#050505]/85 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-[#F5F5F5] backdrop-blur-sm sm:px-2.5 sm:text-[11px] sm:tracking-[0.12em]">
+                        {project.category}
+                      </span>
+                      <span className="shrink-0 border border-[#2E2E2E] bg-[#050505]/85 px-2 py-1 font-mono text-[10px] tabular-nums tracking-[0.08em] text-[#A6A6A6] backdrop-blur-sm sm:px-2.5 sm:text-[11px] sm:tracking-[0.12em]">
+                        {project.year}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Card Body */}

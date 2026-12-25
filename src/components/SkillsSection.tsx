@@ -12,7 +12,7 @@ export function SkillsSection() {
       id="skills"
       data-surface="light"
       aria-labelledby="skills-heading"
-      className="relative border-y border-[#141414] bg-[#F4F4F4] py-24 text-[#080808] sm:py-32"
+      className="relative scroll-mt-[76px] border-y border-[#141414] bg-[#F4F4F4] py-24 text-[#080808] sm:py-32"
     >
       <div className="mx-auto w-full max-w-[var(--container,1400px)] px-[var(--gutter,clamp(1.25rem,4vw,3.5rem))]">
         {/* Header Split */}

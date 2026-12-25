@@ -88,7 +88,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         willChange: "transform",
       }}
     >
-      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[#A6A6A6]">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#A6A6A6] sm:text-[11px] sm:tracking-[0.2em]">
         <span>James Erdee Berina</span>
         <span>Mapúa University · BSIT</span>
       </div>
@@ -105,7 +105,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-[#787878]">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#787878] sm:text-[11px] sm:tracking-[0.18em]">
         <span>Portfolio · 2026</span>
         <span className="tabular-nums">{formattedCount} / 100</span>
       </div>

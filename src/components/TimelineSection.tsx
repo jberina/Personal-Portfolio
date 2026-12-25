@@ -19,7 +19,7 @@ export function TimelineSection() {
     <section
       id="timeline"
       aria-labelledby="timeline-heading"
-      className="relative bg-[#050505] py-24 text-[#F5F5F5] sm:py-32"
+      className="relative scroll-mt-[76px] bg-[#050505] py-24 text-[#F5F5F5] sm:py-32"
     >
       <div className="mx-auto w-full max-w-[var(--container,1400px)] px-[var(--gutter,clamp(1.25rem,4vw,3.5rem))]">
         <div className="grid grid-cols-1 gap-14 min-[1080px]:grid-cols-[0.85fr_1.25fr] min-[1080px]:gap-16">

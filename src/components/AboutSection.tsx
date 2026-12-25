@@ -12,11 +12,11 @@ export function AboutSection() {
     <>
       <section
         id="about"
-        className="relative border-t border-[#1F1F1F] bg-[#0B0B0B] py-[clamp(4.5rem,9vw,8.5rem)] text-[#F5F5F5]"
+        className="relative scroll-mt-[76px] border-t border-[#1F1F1F] bg-[#0B0B0B] py-[clamp(4.5rem,9vw,8.5rem)] text-[#F5F5F5]"
       >
         <div className="mx-auto w-full max-w-[1400px] px-[clamp(1.25rem,4vw,3.5rem)]">
-          <div className="mb-10 flex items-center justify-between border-b border-[#1F1F1F] pb-4 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-[#787878]">
-            <span>01 / About</span>
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-[#1F1F1F] pb-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#787878] sm:text-[0.7rem] sm:tracking-[0.14em]">
+            <span className="whitespace-nowrap">01 / About</span>
             <span>{PROFILE.program}</span>
           </div>
 
@@ -75,7 +75,9 @@ export function AboutSection() {
               <BlurFade inView direction="up" delay={0.1}>
                 <h2 className="font-display text-[clamp(2rem,4.4vw,3.8rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
                   Building software that holds up in{" "}
-                  <em className="font-serif font-normal italic">practice.</em>
+                  <em className="pr-[0.04em] font-serif font-normal italic">
+                    practice.
+                  </em>
                 </h2>
               </BlurFade>
 
