@@ -211,7 +211,7 @@ export function CaseStudyModal({
                   </p>
                   <h2
                     id="case-study-title"
-                    className="break-words font-display text-[clamp(2.25rem,6vw,4.75rem)] font-medium leading-[0.96] tracking-[-0.035em] text-[#FFFFFF]"
+                    className="break-words font-display text-[clamp(2.25rem,6vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.035em] text-[#FFFFFF]"
                   >
                     {project.title}
                   </h2>

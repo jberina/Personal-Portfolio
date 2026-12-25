@@ -158,13 +158,13 @@ export function Header() {
             onMouseEnter={playHoverTick}
             onClick={(event) => handleNavClick(event, "#top")}
             aria-label={`${PROFILE.name} — Back to top`}
-            className={`-ml-2 inline-flex shrink-0 items-center justify-center px-2 py-1.5 font-script text-[1.95rem] font-normal leading-[1.2] tracking-normal transition-colors duration-300 ${
+            className={`-ml-4 inline-flex shrink-0 items-center justify-center overflow-visible py-2 pl-4 pr-4 font-script text-[1.95rem] font-normal leading-[1.35] tracking-normal transition-colors duration-300 ${
               lightMode ? "text-[#080808]" : "text-white"
             }`}
           >
             <span
               ref={monogramMagnetic.innerRef}
-              className="inline-block px-1.5 py-0.5 will-change-transform"
+              className="inline-block overflow-visible px-2 py-1"
             >
               {PROFILE.monogram}
             </span>

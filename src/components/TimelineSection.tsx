@@ -34,7 +34,9 @@ export function TimelineSection() {
                 className="mt-2 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[#FFFFFF]"
               >
                 Academic Track &amp;{" "}
-                <em className="font-serif font-normal italic">OJT Readiness</em>
+                <em className="pr-[0.06em] font-serif font-normal italic">
+                  OJT Readiness
+                </em>
               </h2>
               <p className="mt-5 max-w-md text-base leading-relaxed text-[#A6A6A6]">
                 A timeline of coursework, full-stack systems built from scratch,

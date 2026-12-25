@@ -41,32 +41,28 @@ function MaskedWordReveal({
         return (
           <span
             key={`${word}-${wordIdx}`}
-            className="inline-flex whitespace-nowrap"
+            className="inline-flex whitespace-nowrap overflow-hidden -mx-[0.22em] -mb-[0.2em] -mt-[0.12em] px-[0.22em] pb-[0.2em] pt-[0.12em]"
           >
             {chars.map((char, charIdx) => {
               const globalIdx = wordStart + charIdx;
               return (
                 <span
                   key={`${char}-${globalIdx}`}
-                  className="inline-block overflow-hidden -mx-[0.03em] -mb-[0.18em] -mt-[0.08em] px-[0.03em] pb-[0.18em] pt-[0.08em]"
+                  className="inline-block"
+                  style={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          transform: ready
+                            ? "translate3d(0, 0%, 0)"
+                            : "translate3d(0, 130%, 0)",
+                          transition:
+                            "transform 760ms cubic-bezier(0.16, 1, 0.3, 1)",
+                          transitionDelay: `${globalIdx * 24}ms`,
+                        }
+                  }
                 >
-                  <span
-                    className="inline-block -mx-[0.02em] px-[0.02em] will-change-transform"
-                    style={
-                      reducedMotion
-                        ? undefined
-                        : {
-                            transform: ready
-                              ? "translate3d(0, 0%, 0)"
-                              : "translate3d(0, 112%, 0)",
-                            transition:
-                              "transform 760ms cubic-bezier(0.16, 1, 0.3, 1)",
-                            transitionDelay: `${globalIdx * 24}ms`,
-                          }
-                    }
-                  >
-                    {char}
-                  </span>
+                  {char}
                 </span>
               );
             })}
@@ -145,7 +141,7 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
                 />
               </span>
 
-              <span className="mt-[0.06em] flex flex-wrap items-center gap-x-6 gap-y-3 min-[820px]:flex-nowrap">
+              <span className="mt-[0.06em] flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5 min-[820px]:flex-nowrap">
                 <MaskedWordReveal
                   text={PROFILE.lastName}
                   startIndex={firstNameCharCount + 1}

@@ -75,7 +75,7 @@ export function AboutSection() {
               <BlurFade inView direction="up" delay={0.1}>
                 <h2 className="font-display text-[clamp(2rem,4.4vw,3.8rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white">
                   Building software that holds up in{" "}
-                  <em className="pr-[0.04em] font-serif font-normal italic">
+                  <em className="inline-block pr-[0.1em] font-serif font-normal italic">
                     practice.
                   </em>
                 </h2>
@@ -134,7 +134,7 @@ export function AboutSection() {
                 <span
                   className={
                     isSerif
-                      ? "font-serif text-[clamp(1.35rem,2.2vw,1.95rem)] font-normal italic leading-none tracking-[-0.01em] text-[#F5F5F5]"
+                      ? "pr-[0.1em] font-serif text-[clamp(1.35rem,2.2vw,1.95rem)] font-normal italic leading-[1.15] tracking-[-0.01em] text-[#F5F5F5]"
                       : "font-display-alt text-[clamp(1.05rem,1.7vw,1.45rem)] font-medium uppercase leading-none tracking-[0.06em] text-[#A6A6A6]"
                   }
                 >

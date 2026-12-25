@@ -309,7 +309,7 @@ export function ContactFooter() {
           </p>
           <h2
             id="contact-heading"
-            className="mt-4 font-display text-[clamp(2.25rem,9.2vw,8.2rem)] font-medium leading-[0.94] tracking-[-0.04em] text-[#FFFFFF]"
+            className="mt-4 pb-[0.06em] font-display text-[clamp(2.25rem,9.2vw,8.2rem)] font-medium leading-[0.98] tracking-[-0.035em] text-[#FFFFFF]"
           >
             Let&apos;s work together.
           </h2>
