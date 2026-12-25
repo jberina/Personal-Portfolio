@@ -7,7 +7,6 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Eye,
   Github,
   X,
 } from "lucide-react";
@@ -47,7 +46,6 @@ export function CaseStudyModal({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const scrollBodyRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const [crispPreview, setCrispPreview] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -121,7 +119,6 @@ export function CaseStudyModal({
 
   useEffect(() => {
     if (!project) return;
-    setCrispPreview(false);
     scrollBodyRef.current?.scrollTo({ top: 0, behavior: "instant" });
   }, [project]);
 
@@ -226,35 +223,15 @@ export function CaseStudyModal({
 
               {/* 16:9 Full Preview Frame */}
               <div className="mt-10 border border-[#2E2E2E] bg-[#0B0B0B]">
-                <div className="group relative aspect-video w-full overflow-hidden bg-[#0B0B0B]">
+                <div className="relative aspect-video w-full overflow-hidden bg-[#0B0B0B]">
                   <Image
                     src={project.image}
                     alt={`${project.title} desktop interface preview`}
                     fill
                     sizes="(max-width: 1400px) 92vw, 1280px"
                     priority
-                    className={`object-cover object-top grayscale transition-all duration-500 ${
-                      crispPreview
-                        ? "contrast-100 brightness-105"
-                        : "contrast-[1.08] brightness-[0.94] group-hover:contrast-100 group-hover:brightness-100"
-                    }`}
+                    className="object-cover object-top"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050505]/70 to-transparent" />
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playClickPop();
-                      setCrispPreview((prev) => !prev);
-                    }}
-                    onMouseEnter={playHoverTick}
-                    aria-pressed={crispPreview}
-                    className="absolute bottom-4 right-4 inline-flex items-center gap-2 border border-[#4A4A4A] bg-[#050505]/90 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F5F5] backdrop-blur-sm transition-colors duration-200 hover:border-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#050505]"
-                  >
-                    <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>
-                      {crispPreview ? "Editorial Tone" : "Inspect Clarity"}
-                    </span>
-                  </button>
                 </div>
               </div>
 

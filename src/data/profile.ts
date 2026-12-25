@@ -54,10 +54,10 @@ export const PROFILE: ProfileData = {
   location: "Antipolo City, Rizal",
   coordinates: "14.5864° N, 121.1753° E",
   email: "jberina9@gmail.com",
-  ojtHours: "486 hours",
+  ojtHours: "480 hours",
   ojtTargetStart: "Open Now · Metro Manila (On-site / Hybrid / Remote)",
   heroIntro:
-    "BS Information Technology student at Mapúa University, Makati designing and engineering full-stack web applications, structured database systems, and clear interfaces—currently seeking a 486-hour OJT / IT internship.",
+    "BS Information Technology student at Mapúa University, Makati designing and engineering full-stack web applications, structured database systems, and clear interfaces—currently seeking a 480-hour OJT / IT internship.",
   aboutHeading: "Building software that holds up in practice.",
   aboutParagraphs: [
     "I am a third-year BS Information Technology student at Mapúa University, Makati focused on shipping complete software—from schema design and role-scoped backend workflows to responsive, accessible interfaces.",
@@ -66,7 +66,7 @@ export const PROFILE: ProfileData = {
   facts: [
     {
       label: "Program",
-      value: "BS Information Technology, 3rd Year",
+      value: "BS Information Technology, 3rd Year (2024 – 2027)",
     },
     {
       label: "University",
@@ -78,7 +78,7 @@ export const PROFILE: ProfileData = {
     },
     {
       label: "Internship Status",
-      value: "Open for 486-Hour OJT · Metro Manila",
+      value: "Open for 480-Hour OJT · Metro Manila",
     },
   ],
   pillars: [
@@ -110,11 +110,11 @@ export const PROFILE: ProfileData = {
   ],
   timeline: [
     {
-      period: "2023 – Present",
+      period: "2024 – 2027 (Expected)",
       title: "BS Information Technology",
       organization: "Mapúa University, Makati",
       description:
-        "Completing third-year coursework across web systems, relational database management, integrative programming, human-computer interaction, data structures, and systems analysis.",
+        "Enrolled in 2024 with expected graduation in 2027; completing third-year coursework across web systems, relational database management, integrative programming, human-computer interaction, data structures, and systems analysis.",
     },
     {
       period: "2025 – 2026",
@@ -135,7 +135,7 @@ export const PROFILE: ProfileData = {
       title: "OJT / IT Intern",
       organization: "Metro Manila · On-site, Hybrid, or Remote",
       description:
-        "Ready to contribute to engineering, web development, or product teams for a 486-hour Mapúa BSIT practicum—comfortable reading existing codebases, shipping features, writing tests, and collaborating in Git workflows.",
+        "Ready to contribute to engineering, web development, or product teams for a 480-hour Mapúa BSIT practicum—comfortable reading existing codebases, shipping features, writing tests, and collaborating in Git workflows.",
     },
   ],
   channels: [

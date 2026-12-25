@@ -49,6 +49,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://jberina.vercel.app"
+  ),
   title: "James Erdee Berina — BSIT Portfolio · Mapúa University Makati",
   description:
     "Portfolio of James Erdee Berina, 3rd-year BS Information Technology student at Mapúa University, Makati. Building web applications, systems & databases, and thoughtful user interfaces.",
@@ -66,6 +69,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_PH",
+    url: "https://jberina.vercel.app",
     title: "James Erdee Berina — BSIT Portfolio",
     description:
       "3rd-year BS Information Technology student at Mapúa University, Makati. Web Development, Systems & Databases, and UI/UX Design.",

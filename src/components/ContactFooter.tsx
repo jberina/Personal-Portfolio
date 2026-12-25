@@ -173,7 +173,11 @@ export function ContactFooter() {
 
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
+        provider?: string;
         fallback?: string;
+        needsActivation?: boolean;
+        formSubmitEndpoint?: string;
+        formSubmitPayload?: Record<string, string>;
         mailtoUrl?: string;
         fieldErrors?: Partial<Record<FieldKey, string>>;
         error?: string;
@@ -193,22 +197,76 @@ export function ContactFooter() {
         return;
       }
 
-      if (res.ok && data.ok !== false && data.fallback !== "mailto") {
+      if (res.ok && data.ok === true) {
         setSubmittedEmail(values.email.trim());
         setServerMailtoUrl(null);
         setStatus("sent");
         setStatusNotice(
           data.message ||
-            "Message delivered. An automated confirmation reply has been triggered.",
+            "Message sent. An automated confirmation reply has been triggered.",
         );
         return;
+      }
+
+      // Tier 4: Automatic browser-side FormSubmit AJAX handoff
+      if (
+        data.fallback === "client-formsubmit" &&
+        data.formSubmitEndpoint &&
+        data.formSubmitPayload
+      ) {
+        try {
+          const browserRes = await fetch(data.formSubmitEndpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(data.formSubmitPayload),
+          });
+
+          const browserData = (await browserRes.json().catch(() => null)) as {
+            success?: boolean | string;
+            message?: string;
+          } | null;
+
+          const browserSucceeded =
+            browserRes.ok &&
+            (browserData?.success === true || browserData?.success === "true");
+
+          if (browserSucceeded) {
+            setSubmittedEmail(values.email.trim());
+            setServerMailtoUrl(null);
+            setStatus("sent");
+            setStatusNotice(
+              "Message delivered to James Erdee Berina. An automated confirmation reply has been triggered.",
+            );
+            return;
+          }
+
+          if (
+            typeof browserData?.message === "string" &&
+            /activat/i.test(browserData.message)
+          ) {
+            setServerMailtoUrl(data.mailtoUrl ?? null);
+            setStatus("fallback");
+            setStatusNotice(
+              `One-time FormSubmit activation is pending for ${PROFILE.email} (an activation link has been sent to James's inbox). You can also send your message immediately via your email app below.`,
+            );
+            return;
+          }
+        } catch {
+          // Fall through to mailto backup below
+        }
       }
 
       setServerMailtoUrl(data.mailtoUrl ?? null);
       setStatus("fallback");
       setStatusNotice(
-        data.error ||
-          "Direct server delivery is temporarily unavailable. Use the pre-filled email button below.",
+        data.needsActivation
+          ? data.error ||
+              `One-time FormSubmit activation is pending for ${PROFILE.email}. You can also send your message immediately via your email app below.`
+          : data.error ||
+              "Direct delivery is temporarily unavailable. Use the pre-filled email button below.",
       );
     } catch {
       setStatus("fallback");
@@ -392,7 +450,7 @@ export function ContactFooter() {
                   <Check className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h4 className="mt-5 font-display text-2xl font-medium text-[#FFFFFF]">
-                  Message received.
+                  Message sent.
                 </h4>
                 <p className="mt-3 text-sm leading-relaxed text-[#A6A6A6] sm:text-base">
                   Thanks for reaching out. Your note has been forwarded to James

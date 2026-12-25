@@ -311,9 +311,9 @@ export function SelectedWorks() {
                       fill
                       sizes="(max-width: 900px) 94vw, 720px"
                       priority={idx === 0}
-                      className="object-cover object-top grayscale contrast-[1.05] brightness-[0.94] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] group-hover:contrast-[1.02] group-hover:brightness-100"
+                      className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/45 via-transparent to-[#050505]/25" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/25 via-transparent to-[#050505]/20" />
 
                     {/* Corner Badges */}
                     <span className="absolute left-3.5 top-3.5 border border-[#2E2E2E] bg-[#050505]/85 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F5F5] backdrop-blur-sm">

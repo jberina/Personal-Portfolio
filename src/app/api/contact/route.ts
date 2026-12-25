@@ -6,7 +6,10 @@ import nodemailer from "nodemailer";
 export const runtime = "nodejs";
 
 const DEFAULT_RECIPIENT = "jberina9@gmail.com";
+const DEFAULT_SITE_URL = "https://jberina.vercel.app";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const BROWSER_USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 interface ContactPayload {
   name?: unknown;
@@ -21,6 +24,25 @@ interface ValidatedContact {
   email: string;
   subject: string;
   message: string;
+}
+
+interface FormSubmitPayload {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  _subject: string;
+  _replyto: string;
+  _autoresponse: string;
+  _template: string;
+  _captcha: string;
+}
+
+interface FormSubmitResult {
+  ok: boolean;
+  autoReplySent: boolean;
+  needsActivation?: boolean;
+  error?: string;
 }
 
 function recordMetric(
@@ -42,6 +64,14 @@ function escapeHtml(value: string): string {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+function normalizeOrigin(rawUrl: string): string {
+  try {
+    return new URL(rawUrl).origin;
+  } catch {
+    return DEFAULT_SITE_URL;
+  }
 }
 
 function buildMailtoUrl(toEmail: string, data: ValidatedContact): string {
@@ -117,7 +147,7 @@ function buildOwnerNotificationHtml(data: ValidatedContact): string {
     <tr>
       <td style="padding:20px 32px;border-top:1px solid #1F1F1F;background-color:#050505;">
         <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:11px;color:#787878;">
-          Sent via james-berina-portfolio · Reply directly to respond to ${safeName}.
+          Sent via jberina.vercel.app · Reply directly to respond to ${safeName}.
         </p>
       </td>
     </tr>
@@ -167,7 +197,7 @@ function buildAutoReplyHtml(data: ValidatedContact): string {
     <tr>
       <td style="padding:18px 32px;border-top:1px solid #1F1F1F;background-color:#050505;">
         <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:11px;color:#787878;">
-          github.com/jberina · linkedin.com/in/james-erdee-berina-582093368
+          jberina.vercel.app · github.com/jberina · linkedin.com/in/james-erdee-berina-582093368
         </p>
       </td>
     </tr>
@@ -187,6 +217,20 @@ function buildAutoReplyText(data: ValidatedContact): string {
     "James Erdee Berina",
     "BS Information Technology · Mapúa University, Makati",
   ].join("\n");
+}
+
+function buildFormSubmitPayload(data: ValidatedContact): FormSubmitPayload {
+  return {
+    name: data.name,
+    email: data.email,
+    subject: data.subject,
+    message: data.message,
+    _subject: `[Portfolio] ${data.subject}`,
+    _replyto: data.email,
+    _autoresponse: buildAutoReplyText(data),
+    _template: "table",
+    _captcha: "false",
+  };
 }
 
 function validatePayload(
@@ -332,38 +376,26 @@ async function sendViaGmailSmtp(
 }
 
 async function sendViaFormSubmit(
-  toEmail: string,
-  data: ValidatedContact,
+  endpoint: string,
+  payload: FormSubmitPayload,
   origin: string
-): Promise<{ ok: boolean; autoReplySent: boolean; error?: string }> {
+): Promise<FormSubmitResult> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), 9000);
 
   try {
-    const response = await fetch(
-      `https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Origin: origin,
-          Referer: `${origin}/`,
-        },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          subject: data.subject,
-          message: data.message,
-          _subject: `[Portfolio] ${data.subject}`,
-          _replyto: data.email,
-          _autoresponse: buildAutoReplyText(data),
-          _template: "table",
-          _captcha: "false",
-        }),
-        signal: controller.signal,
-      }
-    );
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Origin: origin,
+        Referer: `${origin}/`,
+        "User-Agent": BROWSER_USER_AGENT,
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
 
     if (!response.ok) {
       return {
@@ -378,18 +410,36 @@ async function sendViaFormSubmit(
       message?: string;
     } | null;
 
-    const succeeded =
-      result?.success === true || result?.success === "true";
-
-    if (!succeeded) {
+    if (!result) {
       return {
         ok: false,
         autoReplySent: false,
-        error: result?.message || "FormSubmit delivery was not confirmed.",
+        error: "FormSubmit returned a non-JSON response.",
       };
     }
 
-    return { ok: true, autoReplySent: true };
+    const succeeded =
+      result.success === true || result.success === "true";
+
+    if (succeeded) {
+      return { ok: true, autoReplySent: true };
+    }
+
+    const message = typeof result.message === "string" ? result.message : "";
+    if (/activat/i.test(message)) {
+      return {
+        ok: false,
+        autoReplySent: false,
+        needsActivation: true,
+        error: message,
+      };
+    }
+
+    return {
+      ok: false,
+      autoReplySent: false,
+      error: message || "FormSubmit delivery was not confirmed.",
+    };
   } catch (err) {
     return {
       ok: false,
@@ -404,6 +454,8 @@ async function sendViaFormSubmit(
 export async function POST(request: NextRequest) {
   const startedAt = performance.now();
   const toEmail = process.env.CONTACT_TO_EMAIL || DEFAULT_RECIPIENT;
+  const formSubmitTarget = process.env.FORMSUBMIT_TOKEN || toEmail;
+  const formSubmitEndpoint = `https://formsubmit.co/ajax/${encodeURIComponent(formSubmitTarget)}`;
 
   const finalize = (
     outcome: string,
@@ -453,10 +505,12 @@ export async function POST(request: NextRequest) {
   }
 
   const { data } = validation;
-  const origin =
-    request.headers.get("origin") ||
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://jberina.vercel.app";
+  const mailtoUrl = buildMailtoUrl(toEmail, data);
+
+  // Pin FormSubmit Origin/Referer to the canonical site URL so one activation works across deploys
+  const canonicalOrigin = normalizeOrigin(
+    process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+  );
 
   // Tier 1: Resend
   if (process.env.RESEND_API_KEY) {
@@ -494,25 +548,46 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // Tier 3: FormSubmit JSON API fallback
-  const formSubmitResult = await sendViaFormSubmit(toEmail, data, origin);
+  // Tier 3: Server-side FormSubmit JSON API
+  const formSubmitPayload = buildFormSubmitPayload(data);
+  const formSubmitResult = await sendViaFormSubmit(
+    formSubmitEndpoint,
+    formSubmitPayload,
+    canonicalOrigin
+  );
+
   if (formSubmitResult.ok) {
     return finalize("success", "formsubmit", {
       ok: true,
       provider: "formsubmit",
       autoReplySent: formSubmitResult.autoReplySent,
       message:
-        "Message delivered to James Erdee Berina. An automated confirmation has been triggered.",
+        "Message delivered to James Erdee Berina. An automated confirmation reply has been triggered.",
     });
   }
 
-  // Graceful direct-email fallback if all outbound providers fail (e.g. offline/sandbox)
-  return finalize("fallback_mailto", "mailto", {
+  if (formSubmitResult.needsActivation) {
+    return finalize("activation_pending", "formsubmit", {
+      ok: false,
+      provider: "formsubmit",
+      needsActivation: true,
+      fallback: "mailto",
+      mailtoUrl,
+      email: toEmail,
+      error:
+        "One-time FormSubmit activation is pending for jberina9@gmail.com (an activation link has been sent to James's inbox). You can also send your message immediately via your email app below.",
+    });
+  }
+
+  // Tier 4: Handoff to direct browser-side FormSubmit AJAX (bypasses server/datacenter Cloudflare checks)
+  return finalize("client_handoff", "client-formsubmit", {
     ok: false,
-    fallback: "mailto",
-    mailtoUrl: buildMailtoUrl(toEmail, data),
+    provider: "client-formsubmit",
+    fallback: "client-formsubmit",
+    formSubmitEndpoint,
+    formSubmitPayload,
+    mailtoUrl,
     email: toEmail,
-    error:
-      "Direct relay is temporarily unavailable. You can send your message right away via your email app.",
+    error: "Completing direct delivery from your browser...",
   });
 }
