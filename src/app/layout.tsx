@@ -52,17 +52,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://jberina.vercel.app"
   ),
-  title: "James Erdee Berina — BSIT Portfolio · Mapúa University Makati",
+  title: "James Erdee Berina | Full-Stack Developer & Designer",
   description:
-    "Portfolio of James Erdee Berina, 3rd-year BS Information Technology student at Mapúa University, Makati. Building web applications, systems & databases, and thoughtful user interfaces.",
+    "Portfolio of James Erdee Berina, a full-stack developer, designer, and BSIT student at Mapúa University, Makati. Open to project-based work and collaborations.",
   keywords: [
     "James Erdee Berina",
     "BSIT Portfolio",
     "Mapúa University Makati",
     "Web Development",
     "Full-Stack Developer",
+    "Next.js Developer",
     "UI/UX Design",
-    "OJT Intern Philippines",
+    "Antipolo City",
   ],
   authors: [{ name: "James Erdee Berina" }],
   creator: "James Erdee Berina",
@@ -70,16 +71,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PH",
     url: "https://jberina.vercel.app",
-    title: "James Erdee Berina — BSIT Portfolio",
+    title: "James Erdee Berina | Full-Stack Developer & Designer",
     description:
-      "3rd-year BS Information Technology student at Mapúa University, Makati. Web Development, Systems & Databases, and UI/UX Design.",
+      "Full-stack developer, designer, and BSIT student at Mapúa University, Makati. Open to project-based work and collaborations.",
     siteName: "James Erdee Berina",
   },
   twitter: {
     card: "summary_large_image",
-    title: "James Erdee Berina — BSIT Portfolio",
+    title: "James Erdee Berina | Full-Stack Developer & Designer",
     description:
-      "3rd-year BS Information Technology student at Mapúa University, Makati. Open for OJT / IT Internship.",
+      "Full-stack developer, designer, and BSIT student at Mapúa University, Makati. Open to project-based work and collaborations.",
   },
   robots: {
     index: true,

@@ -165,8 +165,8 @@ export function HeroSection({ ready = true }: HeroSectionProps) {
                         }
                   }
                 >
-                  <span className="text-[#F5F5F5]">3rd-Year BSIT Student</span>
-                  <span>{PROFILE.school}</span>
+                  <span className="text-[#F5F5F5]">Full-Stack Developer &amp; Designer</span>
+                  <span>{PROFILE.location}</span>
                 </span>
               </span>
             </h1>

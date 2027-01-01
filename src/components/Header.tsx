@@ -328,7 +328,7 @@ export function Header() {
                   aria-hidden="true"
                   className="inline-block h-1.5 w-1.5 rounded-full bg-white"
                 />
-                <span>Open for OJT · Metro Manila</span>
+                <span>Open to Collaborate · Metro Manila</span>
               </div>
             </div>
           </motion.div>

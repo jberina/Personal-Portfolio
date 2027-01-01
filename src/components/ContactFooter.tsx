@@ -322,12 +322,12 @@ export function ContactFooter() {
             <div className="space-y-8">
               <div className="border-l border-[#4A4A4A] pl-5">
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#FFFFFF]">
-                  Open for OJT / IT Internship &amp; Collaborations
+                  Open to Collaborate
                 </p>
                 <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#A6A6A6] sm:text-base">
-                  Available for {PROFILE.ojtHours} practicum placement and
-                  full-stack product builds. Reach out directly by email or use
-                  the message form — replies typically within 24 hours.
+                  Available for project-based builds, web apps, and interesting
+                  collaborations. Based in Antipolo City, Rizal, working remote
+                  or across Metro Manila.
                 </p>
               </div>
 
@@ -600,7 +600,7 @@ export function ContactFooter() {
                     aria-describedby={
                       errors.subject ? "contact-subject-error" : undefined
                     }
-                    placeholder="OJT, project inquiry, or hello"
+                    placeholder="Project inquiry, collaboration, or hello"
                     className={`mt-2 w-full border bg-[#0B0B0B] px-3.5 py-3 text-sm text-[#FFFFFF] placeholder:text-[#787878] transition-colors focus:outline-none ${
                       errors.subject
                         ? "border-[#FFFFFF]"

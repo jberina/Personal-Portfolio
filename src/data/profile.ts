@@ -57,11 +57,11 @@ export const PROFILE: ProfileData = {
   ojtHours: "480 hours",
   ojtTargetStart: "Open Now · Metro Manila (On-site / Hybrid / Remote)",
   heroIntro:
-    "BS Information Technology student at Mapúa University, Makati designing and engineering full-stack web applications, structured database systems, and clear interfaces—currently seeking a 480-hour OJT / IT internship.",
+    "I design and build full-stack web apps, backend systems, and interfaces. I'm a BSIT student at Mapúa University, Makati, and I take on project-based work and collaborations.",
   aboutHeading: "Building software that holds up in practice.",
   aboutParagraphs: [
-    "I am a third-year BS Information Technology student at Mapúa University, Makati focused on shipping complete software—from schema design and role-scoped backend workflows to responsive, accessible interfaces.",
-    "Across independent builds like Aralin and SukiWash, I work end-to-end with TypeScript, React, Next.js, and PostgreSQL, prioritizing deterministic data flows, clean interaction design, and tools that remain dependable in real-world use.",
+    "I'm a third-year BS Information Technology student at Mapúa University, Makati. I like taking projects from a blank database schema all the way to a working, responsive interface.",
+    "Across independent builds, I work mostly with TypeScript, React, Next.js, and PostgreSQL. I care about keeping data predictable, interactions clear, and the finished app easy to maintain.",
   ],
   facts: [
     {
@@ -77,8 +77,8 @@ export const PROFILE: ProfileData = {
       value: "Full-Stack Web, Systems & Databases, UI / UX",
     },
     {
-      label: "Internship Status",
-      value: "Open for 480-Hour OJT · Metro Manila",
+      label: "Availability",
+      value: "Project-based & open to collaborate",
     },
   ],
   pillars: [
@@ -106,7 +106,7 @@ export const PROFILE: ProfileData = {
     "Systems & Databases",
     "UI / UX Design",
     "Mapúa University Makati",
-    "Open for OJT",
+    "Open to Collaborate",
   ],
   timeline: [
     {
@@ -129,6 +129,13 @@ export const PROFILE: ProfileData = {
       organization: "Interface Systems & Frontend Architecture",
       description:
         "Focused on bridging design and implementation using TypeScript, Tailwind CSS, Figma prototypes, accessibility testing, and structured state management across client and server boundaries.",
+    },
+    {
+      period: "2022 – 2024",
+      title: "Senior High School",
+      organization: "FEU Roosevelt Cainta",
+      description:
+        "Completed senior high school in Cainta, Rizal before starting my BSIT degree at Mapúa University.",
     },
     {
       period: "Open Now",
